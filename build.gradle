@@ -2,8 +2,31 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '3.5.3'
 	id 'io.spring.dependency-management' version '1.1.7'
-//	id("com.diffplug.spotless")
+	id 'jacoco'
+//	id 'com.diffplug.spotless' version '6.25.0' // Not compatible with Java 25 yet
 }
+
+jacoco {
+	toolVersion = "0.8.13"
+}
+
+test {
+	useJUnitPlatform()
+	finalizedBy jacocoTestReport
+	jacoco {
+		includes = ['com/tw/joi/**']
+		excludes = ['sun/**', 'jdk/**', 'java/**']
+	}
+}
+
+jacocoTestReport {
+	dependsOn test
+	reports {
+		xml.required = true
+		html.required = true
+	}
+}
+
 
 group = 'com.tw.joi'
 version = '0.0.1-SNAPSHOT'
@@ -46,7 +69,7 @@ tasks.named('test') {
 
 //spotless {
 //	java {
-//		palantirJavaFormat()
+//		googleJavaFormat()
 //		formatAnnotations()
 //	}
 //}

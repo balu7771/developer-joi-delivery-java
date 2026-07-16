@@ -2,21 +2,28 @@ package com.tw.joi.delivery.service;
 
 import com.tw.joi.delivery.domain.GroceryProduct;
 import com.tw.joi.delivery.seedData.SeedData;
-import java.util.List;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ProductService {
 
-    private final List<GroceryProduct> products= SeedData.groceryProducts;
+    private final List<GroceryProduct> products = SeedData.groceryProducts;
 
     public GroceryProduct getProduct(String productId, String outletId) {
         return products.stream()
-            .filter(groceryProduct ->
+                .filter(groceryProduct ->
                         groceryProduct.getProductId().equals(productId)
-                            && groceryProduct.getStore().getOutletId().equals(outletId))
-            .findFirst()
-            .orElse(null);
+                                && groceryProduct.getStore().getOutletId().equals(outletId))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public List<GroceryProduct> getProductsForStore(String outletId) {
+        return products.stream()
+                .filter(groceryProduct -> groceryProduct.getStore().getOutletId().equals(outletId))
+                .toList();
     }
 
 }
